@@ -12,11 +12,11 @@ Las especies de micobacterias asociadas a peces ornamentales poseen una arquitec
 Caracterizar la arquitectura evolutiva del pangenoma y las relaciones filogenómicas de las principales especies de micobacterias asociadas a peces ornamentales mediante herramientas bioinformáticas.
 
 ## 3.2 Objetivos Específicos
-3.2.1 Evaluar la calidad y divergencia genómica global: Filtrar ensamblajes de referencia según estándares de completitud y contaminación, y calcular la Identidad Nucleotídica Promedio (ANI) entre las especies seleccionadas.
+3.2.1 Filtrar ensamblajes de referencia según estándares de completitud y contaminación, y calcular la Identidad Nucleotídica Promedio (ANI) entre las especies seleccionadas.
 
-3.2.2 Determinar la composición del pangenoma: Cuantificar la proporción de genes pertenecientes al genoma central (core), genoma accesorio y genes específicos de cada linaje mediante el agrupamiento de familias de genes ortólogos.
+3.2.2 Cuantificar la proporción de genes pertenecientes al genoma central (core), genoma accesorio y genes específicos de cada linaje mediante el agrupamiento de familias de genes ortólogos.
 
-3.2.3 Reconstruir la filogenia evolutiva en nucleótidos: Inferir un árbol filogenómico de alta resolución basado en la concatenación de genes ortólogos conservados de copia única y evaluar la congruencia con los grupos taxonómicos.
+3.2.3 Inferir un árbol filogenómico de alta resolución basado en la concatenación de genes ortólogos conservados de copia única y evaluar la congruencia con los grupos taxonómicos.
 
 # 4 Datos y muestras
 Se utilizará un conjunto curado de 12 genomas bacterianos completos descargados de la base de datos pública NCBI RefSeq, seleccionados bajo criterios estrictos de calidad de ensamblaje: una completitud igual o superior al 95 % y una contaminación igual o inferior al 5 %. Para cada genoma se emplearán tres formatos complementarios que permiten integrar distintos niveles de resolución evolutiva: el cromosoma completo en nucleótidos (.fna), las secuencias codificantes en ADN (.ffn) y los proteomas anotados en aminoácidos (.faa).
