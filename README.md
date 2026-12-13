@@ -5,11 +5,11 @@ Las micobacterias no tuberculosas (MNT) son los principales agentes causales de 
 Este proyecto propone un estudio in silico de genómica comparativa y evolutiva utilizando genomas completos de referencia de las principales especies de Mycobacterium asociadas a peces ornamentales (*M. marinum, M. fortuitum, M. chelonae y M. abscessus*). Mediante el análisis de identidad nucleotídica, la descomposición del pangenoma y la reconstrucción filogenómica multilocus, se busca establecer un marco evolutivo de referencia que servirá de base bioinformática para clasificar futuros aislados locales procedentes de Lima, Perú.
 
 # 2. Hipótesis
-Las especies de micobacterias asociadas a peces ornamentales poseen una arquitectura genómica compartimentada: un genoma central (core) altamente conservado que resuelve claramente la divergencia evolutiva entre los linajes de crecimiento lento (*M. marinum*) y de crecimiento rápido (M. fortuitum, M. chelonae, M. abscessus), acompañado de un genoma accesorio amplio y variable que refleja procesos de ganancia y pérdida génica asociados a su plasticidad ecológica y patogenicidad en hospedadores acuáticos.
+Las especies de micobacterias asociadas a peces ornamentales poseen una arquitectura genómica compartimentada: un genoma central (core) altamente conservado que resuelve claramente la divergencia evolutiva entre los linajes de crecimiento lento (*M. marinum*) y de crecimiento rápido (M. fortuitum, M. chelonae, M. abscessus), acompañado de un genoma accesorio amplio y variable que refleja procesos de ganancia y pérdida asociados a sus hospedadores acuáticos.
 
 # 3. Objetivos
 ## 3.1 Objetivo General
-Caracterizar la arquitectura evolutiva del pangenoma y las relaciones filogenómicas de las principales especies de micobacterias asociadas a peces ornamentales mediante herramientas bioinformáticas comparativas.
+Caracterizar la arquitectura evolutiva del pangenoma y las relaciones filogenómicas de las principales especies de micobacterias asociadas a peces ornamentales mediante herramientas bioinformáticas.
 
 ## 3.2 Objetivos Específicos
 3.2.1 Evaluar la calidad y divergencia genómica global: Filtrar ensamblajes de referencia según estándares de completitud y contaminación, y calcular la Identidad Nucleotídica Promedio (ANI) entre las especies seleccionadas.
