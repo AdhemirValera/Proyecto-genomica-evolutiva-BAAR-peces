@@ -37,14 +37,14 @@ El árbol enraizado será editado y anotado en la plataforma web iTOL, mientras 
 
 # 6.Instrucciones de ejecución
 ## Paso 1: Descargar los genomas desde NCBI 
-Descargar 13 genomas completos en formato fasta, de referencia para que el análisis sea rápido pero científicamente sólido (ej. 2 o 3 cepas de M. marinum, M. fortuitum, M. chelonae, M. abscessus, más M. tuberculosis H37Rv como grupo externo / outgroup). 
-1.1.	Entrar a NCBI Datasets (ncbi.nlm.nih.gov/datasets/genome/).
-1.2.	Buscar cada especie (ej. Mycobacterium marinum).
-1.3.	En los filtros de la izquierda marcar: Assembly level: Complete Genome y Reference Representative.
-1.4.	Descargar el paquete (el archivo genomic.fna dentro de cada carpeta) y renombra cada archivo de forma limpia antes de subirlo, sin espacios ni caracteres raros:
-o	Ejemplos:
-o	 Mycobacterium_marinum.fna
-o	Mycobacterium_ulcerans.fna
+Descargar 13 genomas completos en formato fasta, de referencia para que el análisis sea rápido pero científicamente sólido (ej. 2 o 3 cepas de M. marinum, M. fortuitum, M. chelonae, M. abscessus, más M. tuberculosis H37Rv como grupo externo / outgroup).                                                                    
+-1.1.	Entrar a NCBI Datasets (ncbi.nlm.nih.gov/datasets/genome/).
+-1.2.	Buscar cada especie (ej. Mycobacterium marinum).
+-1.3.	En los filtros de la izquierda marcar: Assembly level: Complete Genome y Reference Representative.
+-1.4.	Descargar el paquete (el archivo genomic.fna dentro de cada carpeta) y renombra cada archivo de forma limpia antes de subirlo, sin espacios ni caracteres raros:
+-o	Ejemplos:
+-o	 Mycobacterium_marinum.fna
+-o	Mycobacterium_ulcerans.fna
 
 ## Paso 2: Subir los datos a Galaxy Europe
 2.1.	Entra a usegalaxy.eu 
