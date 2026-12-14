@@ -104,4 +104,22 @@ Para que tu árbol filogenómico se vea de nivel publicación científica en la 
 - o	Colorear las etiquetas de los clados: un color para crecimiento lento (M. marinum) y otro color para crecimiento rápido (M. fortuitum, M. chelonae, M. abscessus). 
 - 7.4.	Exportar la imagen en PNG o SVG de alta resolución (Export -> PNG -> 300 dpi).
 
+# Conclusiones
+- Identidad genómica (Objetivo 1): Los genomas cumplieron estándares estrictos de calidad (completitud >98.8%, contaminación <3.1%). FastANI confirmó que M. marinum, M. shottsii, M. pseudoshottsii y M. ulcerans comparten 97.88–99.10 % de identidad (≥95%)
+
+- Arquitectura del pangenoma (Objetivo 2): De las 39,342 familias génicas, el 99.40 % corresponde al genoma accesorio (32.88% shell y 66.52%cloud) y solo 0.60 % (235 genes) al núcleo core, evidenciando un pangenoma abierto asociado a la adaptación acuática y virulencia.
+
+- Filogenómica (Objetivo 3): El árbol de Máxima Verosimilitud (235 genes core, modelo GTR+F+I+R4) resolvió con 100 % de soporte bootstrap la divergencia entre linajes de crecimiento rápido (RGM) y crecimiento lento (SGM), validando la monofilia del complejo patógeno M. marinum.
+
+- Proyección sanitaria: El flujo implementado establece una línea base genómica reproducible para clasificar futuros aislados locales de micobacterias en peces ornamentales de Lima, Perú. 
+
+# Referencias bibliográficas
+- Galaxy Community. (2024). The Galaxy platform for accessible, reproducible, and collaborative data analyses: 2024 update. Nucleic Acids Research, 52(W1), W83–W94.
+- Jain, C., Rodriguez-R, L. M., Phillippy, A. M., Konstantinidis, K. T., & Aluru, S. (2018). High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries. Nature Communications, 9(1), 5114. (FastANI)
+- Letunic, I., & Bork, P. (2024). Interactive Tree of Life (iTOL) v6: recent updates to the phylogenetic tree display and annotation tool. Nucleic Acids Research, 52(W1), W78–W82.
+- Minh, B. Q., Schmidt, H. A., Chernomor, O., Schrempf, D., Woodhams, M. D., von Haeseler, A., & Lanfear, R. (2020). IQ-TREE 2: New models and efficient methods for phylogenetic inference in the genomic era. Molecular Biology and Evolution, 37(5), 1530–1534. 
+- Page, A. J., Cummins, C. A., Hunt, M., Wong, V. K., Reuter, S., Holden, M. T., ... & Parkhill, J. (2015). Roary: rapid large-scale prokaryote pan genome analysis. Bioinformatics, 31(22), 3691–3693. 
+- Parks, D. H., Imelfort, M., Skennerton, C. T., Hugenholtz, P., & Tyson, G. W. (2015). CheckM: assessing the quality of microbial genomes recovered from isolates, single cells, and metagenomes. Genome Research, 25(7), 1043–1055. 
+- Seemann, T. (2014). Prokka: rapid prokaryotic genome annotation. Bioinformatics, 30(14), 2068–2069. 
+
 
