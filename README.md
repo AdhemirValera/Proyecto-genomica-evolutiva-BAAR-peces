@@ -36,7 +36,7 @@ Se extraerán mediante Biopython las secuencias originales en ADN (.ffn) de 20 g
 El árbol enraizado será editado y anotado en la plataforma web iTOL, mientras que los mapas de calor (heatmaps) de identidad ANI y los gráficos de composición del pangenoma se generarán en Python mediante las librerías Pandas, Seaborn y Matplotlib.
 
 # 6.Instrucciones de ejecución
-##Paso 1: Descargar los genomas desde NCBI 
+## Paso 1: Descargar los genomas desde NCBI 
 Descargar 13 genomas completos en formato fasta, de referencia para que el análisis sea rápido pero científicamente sólido (ej. 2 o 3 cepas de M. marinum, M. fortuitum, M. chelonae, M. abscessus, más M. tuberculosis H37Rv como grupo externo / outgroup). 
 1.1.	Entrar a NCBI Datasets (ncbi.nlm.nih.gov/datasets/genome/).
 1.2.	Buscar cada especie (ej. Mycobacterium marinum).
@@ -46,7 +46,7 @@ o	Ejemplos:
 o	 Mycobacterium_marinum.fna
 o	Mycobacterium_ulcerans.fna
 
-Paso 2: Subir los datos a Galaxy Europe
+## Paso 2: Subir los datos a Galaxy Europe
 2.1.	Entra a usegalaxy.eu 
 2.2.	Haz clic en Upload Data (arriba a la izquierda) y sube todos tus archivos. fasta.
 2.3.	Una vez subidos (se pondrán en verde en el panel derecho), agrúpalos en una Colección:
@@ -54,7 +54,7 @@ o	Hacer click en el icono de Selección múltiple (la cajita con un check arriba
 o	Marcar todos tus archivos fasta.
 o	Hacer clic en For all selected... -> Build Dataset List. Se le puso el nombre: Genomas_Mycobacterium. 
 
-Paso 3: Objetivo 1 — Control de Calidad (CheckM) e Identidad Nucleotídica (FastANI)
+## Paso 3: Objetivo 1 — Control de Calidad (CheckM) e Identidad Nucleotídica (FastANI)
 Con esto se alcanza el Objetivo Específico 1. 
 A. Control de calidad (Completitud y Contaminación)
 3.A.1.	En el buscador de herramientas (panel izquierdo), escribir CheckM lineage_wf.
@@ -68,7 +68,7 @@ B. Identidad Nucleotídica Promedio (ANI)
 3.B.3.	Ejecutar Run Tool
 3.B.4.	Se  Obtendra una matriz/tabla de porcentajes de similitud. El umbral de especie es 95%. Verás cómo las cepas de la misma especie tienen >98% de ANI entre sí, mientras que entre M. marinum (crecimiento lento) y el grupo M. abscessus/chelonae (crecimiento rápido) baja a ~75-80%. 
 
-Paso 4: Anotación Genómica (Prokka)
+## Paso 4: Anotación Genómica (Prokka)
 Para analizar el pangenoma y los genes ortólogos necesitas saber dónde están los genes en cada genoma.
 4.1.	Buscar la herramienta Prokka.
 4.2.	En Contigs to annotate, seleccionar la colección Genomas_Mycobacterium.
@@ -76,7 +76,7 @@ Para analizar el pangenoma y los genes ortólogos necesitas saber dónde están 
 4.4.	Ejecutar Run Tool
 4.5.	Prokka generará varias colecciones de salida. La más importante para el siguiente paso es la colección que termina en .gff (Prokka on collection: gff).
 
-Paso 5: Objetivo 2 — Análisis del Pangenoma (Roary)
+## Paso 5: Objetivo 2 — Análisis del Pangenoma (Roary)
 Para alcanzar el Objetivo Específico 2 (core, accesorio y genes específicos). Buscar la herramienta Roary.
 5.1.	En Input files (GFF3), seleccionar la colección.gff que salió de Prokka.
 5.2.	Marca la opción para que genere el alineamiento de genes core (Create a multiFASTA alignment of core genes using PRANK -> poner Yes). ¡Esto es vital para el
@@ -86,7 +86,7 @@ Paso 6
 o	Summary statistics (archivo de texto): Te dirá exactamente cuántos genes pertenecen al Core genome (presentes en el 99-100% de las cepas), Soft-core, Shell y Cloud (genoma accesorio). Con estos números haces un gráfico de torta o barras en Excel/Canva.
 o	Gene presence and absence (CSV) + Herramienta Roary plots: Busca en Galaxy la herramienta Roary plots (o descarga el archivo gene_presence_absence.csv y el árbol de Roary) para generar la clásica matriz de presencia/ausencia de genes (bloques azules y blancos) que demuestra visualmente la arquitectura compartimentada de tu hipótesis.
 
-Paso 6: Objetivo 3 — Árbol Filogenómico en Nucleótidos (IQ-TREE)
+## Paso 6: Objetivo 3 — Árbol Filogenómico en Nucleótidos (IQ-TREE)
 Para logar el Objetivo Específico 3 (filogenia concatenada de genes ortólogos de copia única). 
 6.1.	Buscar la herramienta IQ-TREE en Galaxy.
 6.2.	En Alignment file, seleccionar el archivo Core gene alignment (core_gene_alignment.aln) que produjo Roary en el paso anterior.
@@ -96,7 +96,7 @@ Para logar el Objetivo Específico 3 (filogenia concatenada de genes ortólogos 
 6.6.	Ejecutar Run Tool. 
 6.7.	Descargar el archivo.treefile (formato Newick).
    
-Paso 7: Visualización profesional del Árbol (iTOL)
+## Paso 7: Visualización profesional del Árbol (iTOL)
 Para que tu árbol filogenómico se vea de nivel publicación científica en la exposición del miércoles:
 7.1.	Entrar a iTOL (Interactive Tree Of Life) -> haz clic en Upload (es gratis, no requiere cuenta).
 7.2.	Subir el archivo.treefile que descargaste de IQ-TREE.
