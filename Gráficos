@@ -1,0 +1,42 @@
+## Para los gráficos 
+
+import matplotlib.pyplot as plt
+
+# Datos obtenidos de Roary (Summary statistics)
+categorias = ['Cloud / Únicos\n(1 genoma)', 'Shell\n(2 - 11 genomas)', 
+              'Soft-core\n(12 genomas)', 'Core\n(13 genomas)']
+valores = [26170, 12937, 0, 235]
+porcentajes = [66.52, 32.88, 0.00, 0.60]
+colores = ['#6aa84f', '#e67e22', '#95a5a6', '#1f4e78']
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5), dpi=300)
+
+# --- Panel izquierdo: Barras horizontales ---
+bars = ax1.barh(categorias, valores, color=colores, height=0.55)
+ax1.set_xlim(0, 31000)
+ax1.set_xlabel('Número de familias de genes', fontsize=10)
+ax1.set_title('Composición del Pangenoma (n = 39,342)', fontsize=11, color='#1f3864', pad=12)
+ax1.spines['top'].set_visible(False)
+ax1.spines['right'].set_visible(False)
+ax1.grid(axis='x', linestyle='--', alpha=0.5)
+
+for bar, val, pct in zip(bars, valores, porcentajes):
+    ax1.text(val + 500, bar.get_y() + bar.get_height()/2,
+             f'{val:,} ({pct:.2f}%)', va='center', fontsize=9)
+
+# --- Panel derecho: Gráfico de Dona ---
+valores_dona = [235, 12937, 26170]
+etiquetas_dona = ['Core estricto\n(0.60%)', 'Shell\n(32.88%)', 'Cloud / Únicos\n(66.52%)']
+colores_dona = ['#1f4e78', '#e67e22', '#6aa84f']
+
+wedges, texts = ax2.pie(valores_dona, labels=etiquetas_dona, colors=colores_dona,
+                        startangle=140, wedgeprops=dict(width=0.45, edgecolor='white', linewidth=2),
+                        textprops=dict(fontsize=9))
+
+ax2.text(0, 0, 'Pangenoma\nTotal\n39,342\ngenes', ha='center', va='center',
+         fontsize=10, color='#1f3864')
+ax2.set_title('Proporción Core vs. Accesorio (99.40%)', fontsize=11, color='#1f3864', pad=12)
+
+plt.tight_layout()
+plt.savefig('composicion_pangenoma.png', dpi=300)
+plt.show()
