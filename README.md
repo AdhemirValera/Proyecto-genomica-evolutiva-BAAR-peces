@@ -36,3 +36,72 @@ Se extraerán mediante Biopython las secuencias originales en ADN (.ffn) de 20 g
 El árbol enraizado será editado y anotado en la plataforma web iTOL, mientras que los mapas de calor (heatmaps) de identidad ANI y los gráficos de composición del pangenoma se generarán en Python mediante las librerías Pandas, Seaborn y Matplotlib.
 
 # 6.Instrucciones de ejecución
+Paso 1: Descargar los genomas desde NCBI 
+Descargar 13 genomas completos en formato fasta, de referencia para que el análisis sea rápido pero científicamente sólido (ej. 2 o 3 cepas de M. marinum, M. fortuitum, M. chelonae, M. abscessus, más M. tuberculosis H37Rv como grupo externo / outgroup). 
+1.1.	Entrar a NCBI Datasets (ncbi.nlm.nih.gov/datasets/genome/).
+1.2.	Buscar cada especie (ej. Mycobacterium marinum).
+1.3.	En los filtros de la izquierda marcar: Assembly level: Complete Genome y Reference Representative.
+1.4.	Descargar el paquete (el archivo genomic.fna dentro de cada carpeta) y renombra cada archivo de forma limpia antes de subirlo, sin espacios ni caracteres raros:
+o	Ejemplos:
+o	 Mycobacterium_marinum.fna
+o	Mycobacterium_ulcerans.fna
+
+Paso 2: Subir los datos a Galaxy Europe
+2.1.	Entra a usegalaxy.eu 
+2.2.	Haz clic en Upload Data (arriba a la izquierda) y sube todos tus archivos. fasta.
+2.3.	Una vez subidos (se pondrán en verde en el panel derecho), agrúpalos en una Colección:
+o	Hacer click en el icono de Selección múltiple (la cajita con un check arriba del historial derecho).
+o	Marcar todos tus archivos fasta.
+o	Hacer clic en For all selected... -> Build Dataset List. Se le puso el nombre: Genomas_Mycobacterium. 
+
+Paso 3: Objetivo 1 — Control de Calidad (CheckM) e Identidad Nucleotídica (FastANI)
+Con esto se alcanza el Objetivo Específico 1. 
+A. Control de calidad (Completitud y Contaminación)
+3.A.1.	En el buscador de herramientas (panel izquierdo), escribir CheckM lineage_wf.
+3.A.2.	Seleccionar tu colección Genomas_Mycobacterium, usando el icono de carpeta en el input.
+3.A.3.	Ejecutar Run Tool.
+3.A.4.	Qué obtener para tu PPT: Descarga la tabla de resultados. Verifica que todos tus genomas tengan >95% de completitud (Completeness) y <5% de contaminación (Contamination). Haz una tabla resumen bonita para la diapositiva de Resultados. 
+
+B. Identidad Nucleotídica Promedio (ANI)
+3.B.1.	Buscar la herramienta FastANI.
+3.B.2.	En Query sequences y Reference sequences, seleccionar la colección Genomas_Mycobacterium (así compara todos contra todos).   Al poner la misma colección en ambos campos, FastANI realiza una comparación "todos contra todos" (all-vs-all). Es decir, compara cada uno de tus 13 genomas contra los otros 12, generando una matriz completa de 13 × 13 valores de identidad nucleotídica (ANI), que es exactamente lo que se necesita para demostrar qué especies superan o no el umbral del 95% en el Objetivo 1.
+3.B.3.	Ejecutar Run Tool
+3.B.4.	Se  Obtendra una matriz/tabla de porcentajes de similitud. El umbral de especie es 95%. Verás cómo las cepas de la misma especie tienen >98% de ANI entre sí, mientras que entre M. marinum (crecimiento lento) y el grupo M. abscessus/chelonae (crecimiento rápido) baja a ~75-80%. 
+
+Paso 4: Anotación Genómica (Prokka)
+Para analizar el pangenoma y los genes ortólogos necesitas saber dónde están los genes en cada genoma.
+4.1.	Buscar la herramienta Prokka.
+4.2.	En Contigs to annotate, seleccionar la colección Genomas_Mycobacterium.
+4.3.	En Genus, escribir Mycobacterium.
+4.4.	Ejecutar Run Tool
+
+5.	Prokka generará varias colecciones de salida. La más importante para el siguiente paso es la colección que termina en .gff (Prokka on collection: gff).
+Paso 5: Objetivo 2 — Análisis del Pangenoma (Roary)
+Para alcanzar el Objetivo Específico 2 (core, accesorio y genes específicos). Buscar la herramienta Roary.
+5.1.	En Input files (GFF3), seleccionar la colección.gff que salió de Prokka.
+5.2.	Marca la opción para que genere el alineamiento de genes core (Create a multiFASTA alignment of core genes using PRANK -> poner Yes). ¡Esto es vital para el Paso 5!
+5.3.	Ejecutar Run Tool.
+5.4.	Se obtendrá
+o	Summary statistics (archivo de texto): Te dirá exactamente cuántos genes pertenecen al Core genome (presentes en el 99-100% de las cepas), Soft-core, Shell y Cloud (genoma accesorio). Con estos números haces un gráfico de torta o barras en Excel/Canva.
+o	Gene presence and absence (CSV) + Herramienta Roary plots: Busca en Galaxy la herramienta Roary plots (o descarga el archivo gene_presence_absence.csv y el árbol de Roary) para generar la clásica matriz de presencia/ausencia de genes (bloques azules y blancos) que demuestra visualmente la arquitectura compartimentada de tu hipótesis.
+
+Paso 6: Objetivo 3 — Árbol Filogenómico en Nucleótidos (IQ-TREE)
+Para logar el Objetivo Específico 3 (filogenia concatenada de genes ortólogos de copia única). 
+6.1.	Buscar la herramienta IQ-TREE en Galaxy.
+6.2.	En Alignment file, seleccionar el archivo Core gene alignment (core_gene_alignment.aln) que produjo Roary en el paso anterior.
+6.3.	En Sequence type, seleccionar DNA (nucleótidos). 
+6.4.	En Substitution model, dejar Auto (ModelFinder elegirá el mejor modelo evolutivo automáticamente).
+6.5.	En Bootstrap, poner Ultrafast bootstrap con 1000 réplicas.
+6.6.	Ejecutar Run Tool. 
+6.7.	Descargar el archivo.treefile (formato Newick).
+   
+Paso 7: Visualización profesional del Árbol (iTOL)
+Para que tu árbol filogenómico se vea de nivel publicación científica en la exposición del miércoles:
+7.1.	Entrar a iTOL (Interactive Tree Of Life) -> haz clic en Upload (es gratis, no requiere cuenta).
+7.2.	Subir el archivo.treefile que descargaste de IQ-TREE.
+7.3.	En el panel flotante de iTOL:
+o	En Basic: poner en modo Rectangular, activa los Bootstrap values (números en los nodos) y enraízar el árbol haciendo clic en la rama de tu outgroup (Nocardia asteroides) -> Tree structure -> Re-root the tree here.
+o	Colorear las etiquetas de los clados: un color para crecimiento lento (M. marinum) y otro color para crecimiento rápido (M. fortuitum, M. chelonae, M. abscessus). 
+7.4.	Exportar la imagen en PNG o SVG de alta resolución (Export -> PNG -> 300 dpi).
+
+
