@@ -36,7 +36,7 @@ Se extraerán mediante Biopython las secuencias originales en ADN (.ffn) de 20 g
 El árbol enraizado será editado y anotado en la plataforma web iTOL, mientras que los mapas de calor (heatmaps) de identidad ANI y los gráficos de composición del pangenoma se generarán en Python mediante las librerías Pandas, Seaborn y Matplotlib.
 
 # 6.Instrucciones de ejecución
-Paso 1: Descargar los genomas desde NCBI 
+##Paso 1: Descargar los genomas desde NCBI 
 Descargar 13 genomas completos en formato fasta, de referencia para que el análisis sea rápido pero científicamente sólido (ej. 2 o 3 cepas de M. marinum, M. fortuitum, M. chelonae, M. abscessus, más M. tuberculosis H37Rv como grupo externo / outgroup). 
 1.1.	Entrar a NCBI Datasets (ncbi.nlm.nih.gov/datasets/genome/).
 1.2.	Buscar cada especie (ej. Mycobacterium marinum).
@@ -74,12 +74,13 @@ Para analizar el pangenoma y los genes ortólogos necesitas saber dónde están 
 4.2.	En Contigs to annotate, seleccionar la colección Genomas_Mycobacterium.
 4.3.	En Genus, escribir Mycobacterium.
 4.4.	Ejecutar Run Tool
+4.5.	Prokka generará varias colecciones de salida. La más importante para el siguiente paso es la colección que termina en .gff (Prokka on collection: gff).
 
-5.	Prokka generará varias colecciones de salida. La más importante para el siguiente paso es la colección que termina en .gff (Prokka on collection: gff).
 Paso 5: Objetivo 2 — Análisis del Pangenoma (Roary)
 Para alcanzar el Objetivo Específico 2 (core, accesorio y genes específicos). Buscar la herramienta Roary.
 5.1.	En Input files (GFF3), seleccionar la colección.gff que salió de Prokka.
-5.2.	Marca la opción para que genere el alineamiento de genes core (Create a multiFASTA alignment of core genes using PRANK -> poner Yes). ¡Esto es vital para el Paso 5!
+5.2.	Marca la opción para que genere el alineamiento de genes core (Create a multiFASTA alignment of core genes using PRANK -> poner Yes). ¡Esto es vital para el
+Paso 6
 5.3.	Ejecutar Run Tool.
 5.4.	Se obtendrá
 o	Summary statistics (archivo de texto): Te dirá exactamente cuántos genes pertenecen al Core genome (presentes en el 99-100% de las cepas), Soft-core, Shell y Cloud (genoma accesorio). Con estos números haces un gráfico de torta o barras en Excel/Canva.
