@@ -122,3 +122,73 @@ plt.title('Matriz de Identidad Genómica (FastANI) en Mycobacterium (n = 13)',
 plt.tight_layout()
 plt.savefig('heatmap_fastani.png', dpi=300, bbox_inches='tight')
 plt.show()
+
+
+##Para el gráfico tamaño genómico
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+# Datos exactos obtenidos de CheckM (Objetivo 1)
+datos = [
+    ("Nocardia asteroides", 6.98, 6388, "Outgroup"),
+    ("M. chelonae", 5.03, 4897, "RGM (Oportunista peces)"),
+    ("M. abscessus", 5.09, 4993, "RGM (Oportunista peces)"),
+    ("M. peregrinum", 6.71, 6469, "RGM (Oportunista peces)"),
+    ("M. fortuitum", 6.41, 6156, "RGM (Oportunista peces)"),
+    ("M. stomatepiae", 6.21, 6122, "SGM (Oportunista peces)"),
+    ("M. gordonae", 7.60, 7007, "SGM (Ambiental / Oportunista)"),
+    ("M. tuberculosis", 4.41, 4085, "SGM (Referencia clínica)"),
+    ("M. kansasii", 6.58, 5798, "SGM (Referencia clínica)"),
+    ("M. ulcerans", 6.07, 5554, "SGM (Complejo M. marinum)"),
+    ("M. pseudoshottsii", 6.06, 5560, "SGM (Complejo M. marinum)"),
+    ("M. shottsii", 5.97, 6037, "SGM (Complejo M. marinum)"),
+    ("M. marinum", 6.45, 5439, "SGM (Complejo M. marinum)")
+]
+
+df = pd.DataFrame(datos, columns=["Especie", "Mb", "Genes", "Grupo"]).sort_values("Mb")
+
+colores_grupo = {
+    "Outgroup": "#7cb342",
+    "RGM (Oportunista peces)": "#f57c00",
+    "SGM (Oportunista peces)": "#42a5f5",
+    "SGM (Ambiental / Oportunista)": "#42a5f5",
+    "SGM (Referencia clínica)": "#1565c0",
+    "SGM (Complejo M. marinum)": "#7e57c2"
+}
+
+fig, ax = plt.subplots(figsize=(10, 6.5), dpi=300)
+colores = [colores_grupo[g] for g in df["Grupo"]]
+
+bars = ax.barh(df["Especie"], df["Mb"], color=colores, height=0.65, edgecolor="none")
+
+ax.set_xlim(0, 9.2)
+ax.set_xlabel("Tamaño del genoma ensamblado (Mb)", fontsize=10, fontweight="bold")
+ax.set_title("Arquitectura y Tamaño Genómico en Mycobacterium (CheckM)",
+             fontsize=12, fontweight="bold", color="#1f3864", pad=12)
+ax.tick_params(axis="y", labelsize=9.5)
+for label in ax.get_yticklabels():
+    label.set_fontstyle("italic")
+
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+ax.grid(axis="x", linestyle="--", alpha=0.5)
+
+# Etiquetas con Mb y número de genes predichos
+for bar, mb, genes in zip(bars, df["Mb"], df["Genes"]):
+    ax.text(mb + 0.1, bar.get_y() + bar.get_height()/2,
+            f"{mb:.2f} Mb ({genes:,} genes)", va="center", fontsize=8.5, color="#222222")
+
+# Leyenda ordenada debajo del eje X sin tapar ninguna barra
+leyenda = [
+    Patch(facecolor="#7e57c2", label="Complejo M. marinum (Patógenos peces)"),
+    Patch(facecolor="#1565c0", label="SGM Referencias clínicas (Mamíferos)"),
+    Patch(facecolor="#42a5f5", label="SGM Oportunistas / Ambientales"),
+    Patch(facecolor="#f57c00", label="RGM Crecimiento rápido (Oportunistas)"),
+    Patch(facecolor="#7cb342", label="Grupo externo (Outgroup)")
+]
+ax.legend(handles=leyenda, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=True, fontsize=8.5)
+
+plt.tight_layout()
+plt.savefig("tamano_genomico_mycobacterium.png", dpi=300, bbox_inches="tight")
+plt.show()
