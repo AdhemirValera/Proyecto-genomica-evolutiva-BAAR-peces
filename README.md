@@ -24,16 +24,16 @@ La muestra abarca cuatro especies representativas del género *Mycobacterium* co
 
 # 5. Metodología y herramientas 
 Todo el flujo de trabajo bioinformático será reproducible, se ejecutará  en la nube mediante Google Colab (gestionando las dependencias en un entorno aislado con Micromamba) y se documenta con control de versiones en GitHub. constará de 5 fases: 
-## 5.1 La primera fase de curaduría y control de calidad
-se realizará la descarga automatizada de los ensamblajes RefSeq mediante NCBI Datasets CLI, verificando las métricas de completitud y contaminación reportadas por CheckM, así como el tamaño genómico y el porcentaje de contenido GC con SeqKit (generando los reportes qc_metadatos.tsv y stats_seqkit.tsv).
-## 5.2 La segunda fase de similitud genómica global
-Se empleará FastANI sobre los genomas completos en nucleótidos (.fna) para calcular la Identidad Nucleotídica Promedio (ANI) todos-contra-todos (matriz_fastani.tsv) y evaluar la delimitación evolutiva de las especies respecto al umbral clásico del 95 %.  
-## 5.3 La tercera fase de inferencia del pangenoma
-Se utilizará OrthoFinder sobre los proteomas anotados (.faa) para agrupar las familias de genes ortólogos —evitando el ruido por saturación mutacional entre especies distintas— y cuantificar la proporción del genoma central (core), el genoma accesorio y los genes únicos de cada linaje (Orthogroups.GeneCount.tsv).
-## 5.4 La cuarta fase de filogenómica en nucleótidos
-Se extraerán mediante Biopython las secuencias originales en ADN (.ffn) de 20 genes core estrictamente de copia única, los cuales serán alineados individualmente con MAFFT y concatenados en una supermatriz con SeqKit. A partir de este alineamiento se inferirá un árbol filogenético de Máxima Verosimilitud en IQ-TREE 2 bajo el modelo de sustitución nucleotídica GTR+G con 1000 réplicas de bootstrap (arbol_core_nucleotidos.treefile). 
-## 5.5 la quinta fase de visualización de resultados
-El árbol enraizado será editado y anotado en la plataforma web iTOL, mientras que los mapas de calor (heatmaps) de identidad ANI y los gráficos de composición del pangenoma se generarán en Python mediante las librerías Pandas, Seaborn y Matplotlib.
+## 5.1 Primera fase: Curaduría, control de calidad y anotación
+Se descargaron 13 genomas ensamblados desde NCBI RefSeq (12 especies de Mycobacterium y Nocardia asteroides como grupo externo). En la plataforma Galaxy Europe, se verificó su integridad mediante CheckM (completitud >98% y contaminación <4%) y se estandarizó la anotación estructural y funcional con Prokka, generando archivos en formato .gff3
+## 5.2 Segunda fase: Similitud genómica global (ANI)
+Se empleó FastANI en Galaxy Europe sobre los ensamblajes nucleotídicos (.fna) en una comparación todos-contra-todos para calcular la Identidad Nucleotídica Promedio (ANI) y evaluar la delimitación taxonómica de las especies respecto al umbral clásico del 95%.  
+## 5.3 Tercera fase: Inferencia y cuantificación del pangenoma
+Se ejecutó Roary a partir de las anotaciones .gff3 de Prokka para agrupar familias de genes ortólogos y cuantificar la proporción del genoma central (core), intermedio (shell) y único (cloud).
+## 5.4 Cuarta fase: Reconstrucción filogenómica
+A partir del alineamiento concatenado de los 235 genes core generado por Roary, se infirió un árbol filogenómico de Máxima Verosimilitud en IQ-TREE mediante selección extendida del modelo evolutivo (ModelFinder / MFP) y 1000 réplicas de Ultrafast Bootstrap.
+## 5.5 Quinta fase: Visualización e integración de resultados
+El árbol filogenómico fue enraizado con Nocardia asteroides y anotado en iTOL, mientras que las matrices de identidad ANI y los gráficos de composición del pangenoma se procesaron y graficaron mediante Excel y Python (Pandas y Matplotlib).
 
 # 6.Instrucciones de ejecución
 ## Paso 1: Descargar los genomas desde NCBI 
