@@ -40,3 +40,85 @@ ax2.set_title('Proporción Core vs. Accesorio (99.40%)', fontsize=11, color='#1f
 plt.tight_layout()
 plt.savefig('composicion_pangenoma.png', dpi=300)
 plt.show()
+
+
+##Para el heatmap
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Ruta exacta en /content/
+archivo_fastani = '/content/FastANI_Output.tabular'
+
+# Cargar datos de FastANI (5 columnas sin encabezado)
+df = pd.read_csv(archivo_fastani, sep='\t', header=None,
+                 names=['Query', 'Ref', 'ANI', 'Frag_aligned', 'Total_frag'])
+
+# Limpiar rutas, extensiones (.fna / .fasta) y sufijos (_query / _ref)
+for col in ['Query', 'Ref']:
+    df[col] = (df[col].astype(str)
+               .str.replace(r'.*/', '', regex=True)
+               .str.replace(r'\.(fna|fasta|fa)$', '', regex=True)
+               .str.replace(r'_(query|ref)$', '', regex=True)
+               .str.replace('asteriodes', 'asteroides')
+               .str.replace('_', ' '))
+
+# Ordenar las 13 especies siguiendo el orden evolutivo del árbol filogenómico
+orden_evolutivo = [
+    'Nocardia asteroides',
+    'Mycobacterium chelonae',
+    'Mycobacterium abscessus',
+    'Mycobacterium peregrinum',
+    'Mycobacterium fortuitum',
+    'Mycobacterium stomatepiae',
+    'Mycobacterium gordonae',
+    'Mycobacterium tuberculosis',
+    'Mycobacterium kansasii',
+    'Mycobacterium ulcerans',
+    'Mycobacterium pseudoshottsii',
+    'Mycobacterium shottsii',
+    'Mycobacterium marinum'
+]
+
+# Crear la matriz cuadrada 13x13
+matriz = df.pivot_table(index='Query', columns='Ref', values='ANI')
+
+# Asegurar que la diagonal (comparación contra sí misma) sea 100.0%
+np.fill_diagonal(matriz.values, 100.0)
+
+# Reordenar filas y columnas según el árbol
+especies_presentes = [sp for sp in orden_evolutivo if sp in matriz.index]
+matriz = matriz.loc[especies_presentes, especies_presentes]
+
+# Graficar el Heatmap en alta resolución
+fig, ax = plt.subplots(figsize=(11, 9), dpi=300)
+im = ax.imshow(matriz.values, cmap='YlOrRd', vmin=75, vmax=100)
+
+# Configurar etiquetas de ejes en cursiva
+ax.set_xticks(np.arange(len(especies_presentes)))
+ax.set_yticks(np.arange(len(especies_presentes)))
+ax.set_xticklabels(especies_presentes, rotation=45, ha='right', style='italic', fontsize=9.5)
+ax.set_yticklabels(especies_presentes, style='italic', fontsize=9.5)
+
+# Escribir los porcentajes dentro de cada celda
+for i in range(len(especies_presentes)):
+    for j in range(len(especies_presentes)):
+        val = matriz.values[i, j]
+        if not np.isnan(val):
+            color_texto = 'white' if val >= 92 else 'black'
+            peso = 'bold' if val >= 95 else 'normal'
+            ax.text(j, i, f'{val:.1f}', ha='center', va='center',
+                    color=color_texto, fontsize=8, fontweight=peso)
+
+# Barra de color y título
+cbar = plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+cbar.set_label('Identidad Nucleotídica Promedio — ANI (%)', fontsize=10, fontweight='bold')
+
+plt.title('Matriz de Identidad Genómica (FastANI) en Mycobacterium (n = 13)',
+          fontsize=12, fontweight='bold', color='#1f3864', pad=15)
+
+plt.tight_layout()
+plt.savefig('heatmap_fastani.png', dpi=300, bbox_inches='tight')
+plt.show()
